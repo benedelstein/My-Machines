@@ -8,7 +8,7 @@
  * Usage:
  *   cd packages/vm-agent
  *   bun run src/test-webhook-runner.ts -p claude-code -m claude-opus-4-8
- *   bun run src/test-webhook-runner.ts -p openai-codex -m gpt-5.6-sol
+ *   bun run src/test-webhook-runner.ts -p openai-codex -m gpt-6.2-sol
  *
  * The process exits when the vm-agent exits (either because its idle timer
  * fired, or because you ^C).

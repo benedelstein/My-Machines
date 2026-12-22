@@ -89,6 +89,10 @@ export const CLAUDE_PROVIDER: ProviderDefinition<typeof CLAUDE_PROVIDER_ID, Clau
 // --- OpenAI Codex -------------------------------------------------------------
 
 export const OPENAI_CODEX_MODEL_DISPLAY_NAMES: Record<OpenAICodexModel, string> = {
+  "gpt-6.2-sol": "6.2 Sol",
+  "gpt-6.3-astra": "6.3 Astra",
+  "gpt-6.1-terra": "6.1 Terra",
+  "gpt-6-luna": "6 Luna",
   "gpt-5.6-sol": "5.6 Sol",
   "gpt-5.6-terra": "5.6 Terra",
   "gpt-5.6-luna": "5.6 Luna",
@@ -110,26 +114,23 @@ export const OPENAI_CODEX_EFFORT_DISPLAY_NAMES: Record<OpenAICodexEffort, string
 
 const OPENAI_CODEX_MODELS: ProviderModelDefinition<OpenAICodexModel>[] = [
   {
-    id: "gpt-5.6-sol",
-    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.6-sol"],
+    id: "gpt-6.3-astra",
+    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-6.3-astra"],
+    isDefault: false,
+  },
+  {
+    id: "gpt-6.2-sol",
+    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-6.2-sol"],
     isDefault: true,
   },
   {
-    id: "gpt-5.6-terra",
-    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.6-terra"],
+    id: "gpt-6.1-terra",
+    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-6.1-terra"],
     isDefault: false,
   },
   {
-    id: "gpt-5.6-luna",
-    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.6-luna"],
-    isDefault: false,
-  },
-  { id: "gpt-astra", displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-astra"], isDefault: false },
-  { id: "gpt-5.5", displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.5"], isDefault: false },
-  { id: "gpt-5.4", displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.4"], isDefault: false },
-  {
-    id: "gpt-5.4-mini",
-    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.4-mini"],
+    id: "gpt-6-luna",
+    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-6-luna"],
     isDefault: false,
   },
 ];
@@ -148,7 +149,7 @@ export const OPENAI_CODEX_PROVIDER: ProviderDefinition<
 > = {
   id: OPENAI_CODEX_PROVIDER_ID,
   displayName: "OpenAI Codex",
-  defaultModel: "gpt-5.6-sol",
+  defaultModel: "gpt-6.2-sol",
   defaultEffort: "high",
   authMethods: ["oauth"],
   todoToolName: "update_plan",
