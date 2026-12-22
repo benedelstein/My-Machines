@@ -32,10 +32,13 @@ export const AgentSettingsClaude = z.object({
 export const OPENAI_CODEX_PROVIDER_ID = "openai-codex" as const;
 
 export const OpenAICodexModel = z.enum([
+  "gpt-6.2-sol",
+  "gpt-6.3-astra",
+  "gpt-6.1-terra",
+  "gpt-6-luna",
   "gpt-5.6-sol",
   "gpt-5.6-terra",
   "gpt-5.6-luna",
-  "gpt-6.3-astra",
   "gpt-astra",
   "gpt-5.5",
   "gpt-5.4",
@@ -52,7 +55,7 @@ export type OpenAICodexEffort = z.infer<typeof OpenAICodexEffort>;
 
 export const AgentSettingsCodex = z.object({
   provider: z.literal(OPENAI_CODEX_PROVIDER_ID),
-  model: OpenAICodexModel.default("gpt-5.6-sol"),
+  model: OpenAICodexModel.default("gpt-6.2-sol"),
   effort: OpenAICodexEffort.default("high"),
   maxTokens: z.number().int().default(8192),
 });

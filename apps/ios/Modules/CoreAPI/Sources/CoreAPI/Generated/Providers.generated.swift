@@ -70,7 +70,7 @@ public struct AgentSettingsCodex: Codable, Equatable, Sendable {
     public var maxTokens: Int
 
     public init(
-        model: OpenAICodexModel = .gpt56Sol,
+        model: OpenAICodexModel = .gpt62Sol,
         effort: OpenAICodexEffort = .high,
         maxTokens: Int = 8192
     ) {
@@ -204,10 +204,13 @@ public enum OpenAICodexEffort: RawRepresentable, Codable, Equatable, Sendable {
 }
 
 public enum OpenAICodexModel: RawRepresentable, Codable, Equatable, Sendable {
+    case gpt62Sol
+    case gpt63Astra
+    case gpt61Terra
+    case gpt6Luna
     case gpt56Sol
     case gpt56Terra
     case gpt56Luna
-    case gpt63Astra
     case gptAstra
     case gpt55
     case gpt54
@@ -220,10 +223,13 @@ public enum OpenAICodexModel: RawRepresentable, Codable, Equatable, Sendable {
 
     public init(rawValue: String) {
         switch rawValue {
+        case "gpt-6.2-sol": self = .gpt62Sol
+        case "gpt-6.3-astra": self = .gpt63Astra
+        case "gpt-6.1-terra": self = .gpt61Terra
+        case "gpt-6-luna": self = .gpt6Luna
         case "gpt-5.6-sol": self = .gpt56Sol
         case "gpt-5.6-terra": self = .gpt56Terra
         case "gpt-5.6-luna": self = .gpt56Luna
-        case "gpt-6.3-astra": self = .gpt63Astra
         case "gpt-astra": self = .gptAstra
         case "gpt-5.5": self = .gpt55
         case "gpt-5.4": self = .gpt54
@@ -237,10 +243,13 @@ public enum OpenAICodexModel: RawRepresentable, Codable, Equatable, Sendable {
 
     public var rawValue: String {
         switch self {
+        case .gpt62Sol: "gpt-6.2-sol"
+        case .gpt63Astra: "gpt-6.3-astra"
+        case .gpt61Terra: "gpt-6.1-terra"
+        case .gpt6Luna: "gpt-6-luna"
         case .gpt56Sol: "gpt-5.6-sol"
         case .gpt56Terra: "gpt-5.6-terra"
         case .gpt56Luna: "gpt-5.6-luna"
-        case .gpt63Astra: "gpt-6.3-astra"
         case .gptAstra: "gpt-astra"
         case .gpt55: "gpt-5.5"
         case .gpt54: "gpt-5.4"
