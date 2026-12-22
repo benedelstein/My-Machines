@@ -35,6 +35,7 @@ export const OpenAICodexModel = z.enum([
   "gpt-5.6-sol",
   "gpt-5.6-terra",
   "gpt-5.6-luna",
+  "gpt-6.3-astra",
   "gpt-astra",
   "gpt-5.5",
   "gpt-5.4",

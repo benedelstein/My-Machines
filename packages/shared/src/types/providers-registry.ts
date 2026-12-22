@@ -89,6 +89,7 @@ export const CLAUDE_PROVIDER: ProviderDefinition<typeof CLAUDE_PROVIDER_ID, Clau
 // --- OpenAI Codex -------------------------------------------------------------
 
 export const OPENAI_CODEX_MODEL_DISPLAY_NAMES: Record<OpenAICodexModel, string> = {
+  "gpt-6.3-astra": "6.3 Astra",
   "gpt-5.6-sol": "5.6 Sol",
   "gpt-5.6-terra": "5.6 Terra",
   "gpt-5.6-luna": "5.6 Luna",
@@ -109,6 +110,11 @@ export const OPENAI_CODEX_EFFORT_DISPLAY_NAMES: Record<OpenAICodexEffort, string
 };
 
 const OPENAI_CODEX_MODELS: ProviderModelDefinition<OpenAICodexModel>[] = [
+  {
+    id: "gpt-6.3-astra",
+    displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-6.3-astra"],
+    isDefault: false,
+  },
   {
     id: "gpt-5.6-sol",
     displayName: OPENAI_CODEX_MODEL_DISPLAY_NAMES["gpt-5.6-sol"],
